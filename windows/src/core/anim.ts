@@ -76,6 +76,11 @@ export class Spring {
   }
 
   step(dt: number) {
+    // One NaN (a bad frame time, a target from a layout that had no size yet) would stay in value and
+    // velocity for good and every canvas call using it would throw: heal instead of carrying it on.
+    if (!Number.isFinite(this.target)) return;
+    if (!Number.isFinite(this.value) || !Number.isFinite(this.velocity)) this.set(this.target);
+    if (!Number.isFinite(dt) || dt <= 0) return;
     const steps = Math.max(1, Math.ceil(dt / (1 / 240)));
     const h = dt / steps;
     for (let i = 0; i < steps; i++) {

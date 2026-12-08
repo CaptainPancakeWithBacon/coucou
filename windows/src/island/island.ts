@@ -1213,7 +1213,7 @@ export class Island {
     }
     // One chain only: a frame forced by the watchdog replaces the pending one.
     this.cancelFrame();
-    const dt = Math.min(maxDt(this.pace), (nowMs - this.lastFrame) / 1000);
+    const dt = Math.max(0, Math.min(maxDt(this.pace), (nowMs - this.lastFrame) / 1000));
     this.lastFrame = nowMs;
 
     this.width.step(dt, nowMs);
